@@ -1,0 +1,108 @@
+STATEDESC Sameehn
+{
+    VERSION 1
+
+    VAR BOOL    beInRegion[1]           DEFAULT=1
+    VAR BOOL    doorOne[1]              DEFAULT=0
+    VAR BOOL    doorTwo[1]              DEFAULT=0
+    VAR BOOL    moving[1]               DEFAULT=0
+    VAR BOOL    puzzleSolved[1]         DEFAULT=0
+    VAR BOOL    puzzleInUse[1]          DEFAULT=0
+    VAR INT     puzzleCorrPush[1]       DEFAULT=0
+
+}
+
+STATEDESC Sameehn
+
+{
+    VERSION 2
+
+    VAR BOOL    beInRegion[1]           DEFAULT=1
+    VAR BOOL    caveDoor[1]             DEFAULT=0
+    VAR BOOL    doorOne[1]              DEFAULT=0
+    VAR BOOL    doorTwo[1]              DEFAULT=0
+    VAR BOOL    moving[1]               DEFAULT=0
+    VAR BOOL    puzzleSolved[1]         DEFAULT=0
+    VAR BOOL    puzzleInUse[1]          DEFAULT=0
+    VAR INT     puzzleCorrPush[1]       DEFAULT=0
+
+}
+
+STATEDESC Sameehn
+
+{
+    VERSION 3
+
+    VAR BOOL    caveDoor[1]             DEFAULT=0
+    VAR BOOL    doorOne[1]              DEFAULT=0
+    VAR BOOL    doorTwo[1]              DEFAULT=0
+    VAR BOOL    moving[1]               DEFAULT=0
+    VAR BOOL    objVisible[1]           DEFAULT=0
+    VAR BOOL    objVisEnabled[1]        DEFAULT=0
+    VAR BOOL    objVisChance[1]         DEFAULT=0
+    VAR BOOL    objRgnVis[1]            DEFAULT=0
+    VAR BOOL    puzzleSolved[1]         DEFAULT=0
+    VAR BOOL    puzzleInUse[1]          DEFAULT=0
+    VAR INT     puzzleCorrPush[1]       DEFAULT=0
+
+}
+
+STATEDESC Sameehn
+
+{
+    VERSION 4
+    
+    VAR INT     anyUse[1]               DEFAULT=0
+    VAR BOOL    caveDoor[1]             DEFAULT=0
+    VAR BOOL    doorOne[1]              DEFAULT=0
+    VAR BOOL    doorTwo[1]              DEFAULT=0
+    VAR BOOL    forPlanks[1]            DEFAULT=0
+    VAR BOOL    moving[1]               DEFAULT=0
+    VAR BOOL    objVisible[1]           DEFAULT=0
+    VAR BOOL    puzzleSolved[1]         DEFAULT=0
+    VAR BOOL    puzzleInUse[1]          DEFAULT=0
+    VAR INT     puzzleCorrPush[1]       DEFAULT=0
+    VAR INT     setPower[1]             DEFAULT=0
+    VAR BOOL    useForBucket[1]         DEFAULT=0
+
+}
+
+STATEDESC Sameehn
+
+{
+    VERSION 5
+    
+    VAR INT     anyUse[1]               DEFAULT=0
+    VAR BOOL    caveDoor[1]             DEFAULT=0
+    VAR BOOL    doorOne[1]              DEFAULT=0
+    VAR BOOL    doorTwo[1]              DEFAULT=0
+    VAR BOOL    forPlanks[1]            DEFAULT=0
+    VAR BOOL    moving[1]               DEFAULT=0
+    VAR BOOL    objVisible[1]           DEFAULT=0
+    VAR BOOL    puzzleSolved[1]         DEFAULT=0
+    VAR BOOL    puzzleInUse[1]          DEFAULT=0
+    VAR INT     puzzleCorrPush[1]       DEFAULT=0
+    VAR INT     setPower[1]             DEFAULT=0
+    VAR BOOL    useForBucket[1]         DEFAULT=0
+    VAR BOOL    tshirtSameehn[1]        DEFAULT=0       
+}
+
+STATEDESC Sameehn
+
+{
+    VERSION 6
+    
+    VAR INT     anyUse[1]               DEFAULT=0
+    VAR BOOL    caveDoor[1]             DEFAULT=0
+    VAR BOOL    doorOne[1]              DEFAULT=0
+    VAR BOOL    doorTwo[1]              DEFAULT=0
+    VAR BOOL    forPlanks[1]            DEFAULT=0
+    VAR BOOL    moving[1]               DEFAULT=0
+    VAR BOOL    objVisible[1]           DEFAULT=0
+    VAR BOOL    puzzleSolved[1]         DEFAULT=0
+    VAR BOOL    puzzleInUse[1]          DEFAULT=0
+    VAR INT     puzzleCorrPush[1]       DEFAULT=0
+    VAR INT     setPower[1]             DEFAULT=0
+    VAR BOOL    useForBucket[1]         DEFAULT=0
+    VAR BOOL    tshirtSameehn[1]        DEFAULT=0       DEFAULTOPTION=VAULT
+}

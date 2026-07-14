@@ -171,3 +171,69 @@ STATEDESC ExplorersEmporium
 # TakableClothing
 	VAR BOOL    clothing_Taken[1]           DEFAULT=0	
 }
+
+STATEDESC ExplorersEmporium
+{
+	VERSION 3
+
+# Lockable doors
+
+	VAR BOOL    holdingKey_Door01[1]           DEFAULT=0
+	VAR BOOL    doorUnlocked_Door01[1]         DEFAULT=0
+	VAR BOOL    doorOpen_Door01[1]             DEFAULT=0
+	VAR BOOL    doorOpenedPreviously_Door01[1] DEFAULT=0
+
+	VAR BOOL    holdingKey_Door03[1]           DEFAULT=0
+	VAR BOOL    doorUnlocked_Door03[1]         DEFAULT=0
+	VAR BOOL    doorOpen_Door03[1]             DEFAULT=0
+	VAR BOOL    doorOpenedPreviously_Door03[1] DEFAULT=0
+
+	VAR BOOL    holdingKey_Door08[1]           DEFAULT=0
+	VAR BOOL    doorUnlocked_Door08[1]         DEFAULT=0
+	VAR BOOL    doorOpen_Door08[1]             DEFAULT=0
+	VAR BOOL    doorOpenedPreviously_Door08[1] DEFAULT=0
+
+	VAR BOOL    holdingKey_Door09[1]           DEFAULT=0
+	VAR BOOL    doorUnlocked_Door09[1]         DEFAULT=0
+	VAR BOOL    doorOpen_Door09[1]             DEFAULT=0
+	VAR BOOL    doorOpenedPreviously_Door09[1] DEFAULT=0
+
+	VAR BOOL    holdingKey_Door10[1]           DEFAULT=0
+	VAR BOOL    doorUnlocked_Door10[1]         DEFAULT=0
+	VAR BOOL    doorOpen_Door10[1]             DEFAULT=0
+	VAR BOOL    doorOpenedPreviously_Door10[1] DEFAULT=0
+
+	VAR BOOL    holdingKey_Door11[1]           DEFAULT=0
+	VAR BOOL    doorUnlocked_Door11[1]         DEFAULT=0
+	VAR BOOL    doorOpen_Door11[1]             DEFAULT=0
+	VAR BOOL    doorOpenedPreviously_Door11[1] DEFAULT=0
+
+	VAR BOOL    holdingKey_Door13[1]           DEFAULT=0
+	VAR BOOL    doorUnlocked_Door13[1]         DEFAULT=0
+	VAR BOOL    doorOpen_Door13[1]             DEFAULT=0
+	VAR BOOL    doorOpenedPreviously_Door13[1] DEFAULT=0
+
+	VAR BOOL    holdingKey_Door14[1]           DEFAULT=0
+	VAR BOOL    doorUnlocked_Door14[1]         DEFAULT=0
+	VAR BOOL    doorOpen_Door14[1]             DEFAULT=0
+	VAR BOOL    doorOpenedPreviously_Door14[1] DEFAULT=0
+
+# Standard doors
+
+	VAR BOOL    doorOpen_Door00[1]             DEFAULT=0
+	VAR BOOL    doorOpen_Door02[1]             DEFAULT=0
+	VAR BOOL    doorOpen_Door04[1]             DEFAULT=0
+	VAR BOOL    doorOpen_Door05[1]             DEFAULT=0
+	VAR BOOL    doorOpen_Door06[1]             DEFAULT=0
+	VAR BOOL    doorOpen_Door07[1]             DEFAULT=0
+
+# Light Switches
+	VAR BOOL    lightsOn_Switch00[1]           DEFAULT=0
+	VAR BOOL    lightsOn_Switch01[1]           DEFAULT=0
+	
+# TakableClothing
+	VAR BOOL    clothing_Taken[1]           DEFAULT=0
+
+# Bridge
+	VAR BOOL    bridgeOpen_Bridge00[1]           DEFAULT=0	
+}

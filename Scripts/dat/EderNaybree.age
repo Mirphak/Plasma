@@ -7,3 +7,7 @@ ReleaseVersion=0
 Page=GardenGround,1
 Page=garden,2
 Page=fiyaFX-P3,3
+Page=MSObserv,4
+Page=MSObserve-GUI,5
+Page=bkCrystalBook,68,1
+Page=Default,0

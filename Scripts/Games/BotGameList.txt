@@ -270,6 +270,7 @@ List of markers games
 6641941: Minkata - The Original Route 06/30/17
 7560088: Minkata Bones 04/18/18
 1106151: Minkata Cheats - Kivas 1-5 & Goodies 10/27/14
+7071085: Minkata Hidey Holes 11/22/17
 146301: Minkata Kiva 1 09/27/14
 4909579: Minkata Kiva 1 Quest 11/04/15
 153232: Minkata Kiva 2 09/27/14
@@ -349,6 +350,7 @@ List of markers games
 1920074: Scrambled Must play in Cavern Events hood  12/26/14
 2692277: Seaside Teledahn 02/21/15
 11640464: Securicor's Marker Game 03/01/22
+14803767: Shanaelle's Fahets: Highgarden 03/30/26
 13491200: Shroomie positions 04/27/24
 6491741: So you think you know MYST URU - Begin at Relto 02/02/17
 727513: Soccer Ball 10/10/14
@@ -470,6 +472,7 @@ List of markers games
 5203163: Tsogal Magic Xmas tree 2015 12/13/15
 1892150: URU LIVE (city) 12/23/14
 12168954: Uda's Gany 09/12/22
+11978721: Uglydog's: The gastronomic runs. 07/06/22
 2692203: Under Island (Ahnonay) 02/21/15
 2692210: Under Tsogal's Sun 02/21/15
 2692152: Under the Clouds (Kadish) 02/21/15
@@ -491,6 +494,7 @@ List of markers games
 228561: Xeniphers Quest 3: The Old City Clock 09/28/14
 1981522: Xeniphers Quest 4: Hidden Jewels 12/29/14
 6310611: Xeniphers' City Race 09/26/16
+14312264: Yaka's Fahets:Highgarden 05/10/25
 948910: ZANDI STUCK IN MUD - Start City Sign 10/19/14
 12782748: Zark's Eder Bahvahnter 05/19/23
 2132323: _Hadamard's Marker Game Part 2 Teledahn 01/08/15
@@ -504,6 +508,7 @@ List of markers games
 8201135: bianca's Ercana - Start by Oven  11/11/18
 6333036: buon natale hood 10/10/16
 8480543: cat' whisperer's Marker Game 02/20/19
+13484430: cile mg's monster cave 04/22/24
 6438103: delin pavillon 12/21/16
 905066: enders' Holo Minkata 10/17/14
 3505101: enders' Minkata Marker Game 05/19/15

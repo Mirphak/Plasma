@@ -4,4 +4,6 @@ MaxCapacity=50
 LingerTime=180
 SequencePrefix=10446
 ReleaseVersion=0
+Page=EchoPage,1
+Page=FahetsMap,2
 Page=Default,0
