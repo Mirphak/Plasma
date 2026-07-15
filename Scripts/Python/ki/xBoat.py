@@ -1,4 +1,4 @@
-# -*- coding: utf-8 -*-
+# Addition for MystiTech - The Lost Art
 
 from Plasma import *
 from PlasmaKITypes import *

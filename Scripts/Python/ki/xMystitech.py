@@ -1,3 +1,4 @@
+# Addition for MystiTech - The Lost Art
 """
 # xMystitech.py : To use the mystitech commands in the chat.
 # From mystitech.py (edit: 2018-08-04 by Cesare)
@@ -422,13 +423,11 @@ def PageOutAltRoom():
 	
 # Page in the Mystitech's Cafe
 def PageInCafe():
-    #PtConsoleNet("Nav.PageInNode MTPCafe_Default", True)
     PtConsoleNet("Nav.PageInNode TLACafe_Default", True)
     WarpPlayerToXyz(None, 46.94, -39.01, 49999.35)
 
 # Page out the Mystitech's Cafe
 def PageOutCafe():
-    #PtConsoleNet("Nav.PageOutNode MTPCafe_Default", True)
     PtConsoleNet("Nav.PageOutNode TLACafe_Default", True)
 	
 # Page in the Mystitech's Cafe Old
@@ -446,7 +445,7 @@ def PageInCafeRed():
     WarpPlayerToXyz(None, 46.94, -39.01, 49999.35)
 
 # Page out the Mystitech's Cafe
-def PageOutRedCafe():
+def PageOutCafeRed():
     PtConsoleNet("Nav.PageOutNode TLACafeRed_Default", True)
 
 # Page in the Mystitech's Office (old version)

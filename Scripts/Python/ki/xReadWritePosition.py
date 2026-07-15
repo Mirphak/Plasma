@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
     Save and move avatar to a position.
     Read and write avatar positions.
