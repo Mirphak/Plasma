@@ -1,0 +1,69 @@
+** MOVING IN Mir-o-Bot AGES:
+onbot or warp or w : warps your avatar to Mir-o-Bot's current position.
+
+onlake: Adds an invisible floor and warps you on it.
+  /!\ Once added by a player all others visiting will have the invisible floor.
+
+      It will follow you in other ages til you quit the game.
+
+nolake: Removes the invisible floor, maybe ...
+warp or warp [avatar name] or warp [x] [y] [z] : see onbot, find and rgoto.
+ (the avatar name can be incomplete).
+
+wd : warps your avatar to the default linkin point.
+
+ You can save and return to 10 positions in each age with:
+  save [n] : Save your current position. Where n = 0 to 9
+  ws [n] : Warps you to your n-th saved position. Where n = 0 to 9
+  I save them on my disk. You will be able to return to a saved position when you want!
+
+sp [number]: warps you to a spawn point (number depending of the age). Works in city, ercana, gahreesen, kadish, minkata, teledahn.
+    City specific spots (sp 0 to sp 22):
+        Ferry Gate       = FG               (= sp 1)
+        Ferry Roof       = FR               (= sp 2)
+        Opera House      = OH               (= sp 3)
+        Tokotah Roof     = TR               (= sp 4)
+        Kahlo Roof       = KR               (= sp 5)
+        Library Roof     = LR               (= sp 6)
+        Palace Roof      = PR               (= sp 7)
+        Concert Hall     = CH               (= sp 9)
+        Museum           = MU               
+        Tokotah Roof Top = DAKOTAH or TRT   
+        Palace Balconies = PB1, PB2 and PB3.
+    Er'cana specific spots (sp or e 0 to 14)
+    Gahreesen specific spots (sp or g 0 to 34)
+    Kadish specific spots (sp or k 0 to 19)
+    Minkata specific spots (sp, cave, k, kiva or m 0 to 5)
+    Teledahn specific spots (sp or t 0 to 19)
+
+rsph : Rotates the Ahnonay spheres. Works only if the bot is in Ahnonay.
+
+nopanic : Disables most of the panic zones.
+
+coord : returns your current position.
+
+agoto [x] [y] [z] or teleport [x] [y] [z] : disable physics and warps your avatar to an absolute position.
+
+rgoto [x] [y] [z] or xwarp [x] [y] [z] or warp [x] [y] [z] : disable physics and warps your avatar relative to your current position.
+
+rot [axis] [angle] : disables physics and rotates your avatar along the specified x, y or z axis, and following the specified angle in degrees.
+
+turn [angle] : disables physics and rotates your avatar on Z axis relative to your current position.
+
+float [height]: disables physics and warps your avatar up or down relative to your current position.
+
+jump [height] or jump [forward] [height]: jump in the air.
+
+land or normal: enables physics.
+
+find [object or avatar name]: warps you to the first object or avatar found (use * as any unknown caracters but not only a *), this command is case sensitive.
+
+list [object name]: shows you the list of object names found (use * as any unknown caracters but not only a *), this command is case sensitive.
+
+Some animations: [animation name] [n] 
+    where [animation name] is in: 
+    {ladderup/ladderdown/climbup/climbdown/stairs
+    /walk/run/back/moonwalk/swim
+    /dance/crazy/what/zomby/hammer/wait/laugh/thank/talk}.
+    and [n] is the number of times you want to do.
+

@@ -136,6 +136,7 @@ MirobotAgeDict = {
     "Kalamee":["Kalamee", "Kalamee", "cb7d9652-4f46-485d-966e-8b144519f413", "Mir-o-Bot's", ""],
     "Explorers Emporium":["Explorers' Emporium", "ExplorersEmporium", "f2237222-74db-4f3a-8455-37d7f0252525", "Mir-o-Bot's", ""],
     "Sameehn":["Sameehn", "Sameehn", "03e63f9f-276e-4dc2-93b8-c7d73bf204a5", "Mir-o-Bot's", ""],
+    "mobphil":["philRelto", "philRelto", "7f8cf0c3-e99e-4aaf-9fd6-e18e11f74aba", "Mir-o-Bot's", ""],
 }
 
 tmp = dict()
@@ -210,8 +211,8 @@ PublicAgeDict = {
     "serene":["Serene", "Serene", "4b70e35f-80c8-463c-b8f5-087e211c112e", "", ""],
     "trebivdil":["Tre'bivdil", "trebivdil", "5b06b39d-27ff-4a80-a00e-40bbdb802e8a", "", ""],
     "vothol":["Vothol Gallery", "Vothol", "303478a8-9e47-4aa7-adc5-985a09033ee8", "", ""],
-    "Eder Naybree":["Eder Naybree", "EderNaybree", "1a9f4c27-3603-4252-896a-c460ae3a8dbb", "", ""],
-    "Beach":["Eder Naybree", "EderNaybree", "1a9f4c27-3603-4252-896a-c460ae3a8dbb", "", "LinkInPoint-MagicEvent"],
+    "Eder Naybree":["Eder Naybree", "EderNaybree", "fb1a6025-07c0-5ec5-967f-1d37d4fda3d2", "", ""],
+    "Beach":["Eder Naybree", "EderNaybree", "fb1a6025-07c0-5ec5-967f-1d37d4fda3d2", "", "LinkInPoint-MagicEvent"],
     "Elonin":["Elonin", "Elonin", "81bdc28e-c365-51b3-8c97-59e153db5bf4", "", ""],
     "Fahets Highgarden":["Fahets: Highgarden", "FahetsHighgarden", "744ba6f4-65ce-504f-b623-210ed73d6721", "", ""],
     "Fahets":["Fahets: Highgarden", "FahetsHighgarden", "744ba6f4-65ce-504f-b623-210ed73d6721", "", ""],

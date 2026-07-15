@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 # == Script pour faire une plateforme avec les colonnes de Jalak Dador en chargeant le prp ==
 # Mirphak 2015-11-01 version 1
 
@@ -794,21 +793,27 @@ def CreatePlatform2(bShow=False, matAv=None, bAttach=False):
 
 # 
 def AttachColumnsToMe(bOn=True):
+    print(f"AttachColumnsToMe(bOn={bOn})")
     objNameBase = "columnPhys_"
     ageName = "Jalak"
     soAvatar = PtGetLocalAvatar()
-    for i in (0, 24):
+    for curCol in (0, 24):
         objectName = objNameBase + str(curCol).zfill(2)
+        print(f"objectName = '{objectName}'")
         try:
             so = PtFindSceneobject(objectName, age)
         except:
-            print("{} not found in {}".format(objName, age))
-            #msg += "{} not found in {}\n".format(objName, age)
+            print(f"{objName} not found in {age}")
+                                                               
         if isinstance(so, ptSceneobject):
             if bOn:
+                print("Attacher")
                 Attacher(so, soAvatar, True)
             else:
+                print("Detacher")
                 Detacher(so, soAvatar)
+        else:
+            print("ERROR : Not a ptSceneobject")
 
 # 
 

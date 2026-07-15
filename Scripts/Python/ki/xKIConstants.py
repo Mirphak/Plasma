@@ -349,8 +349,8 @@ class kCommands:
         "/loadclothing": "LoadClothing",
         "/threaten": "CoopExample",
         "/roll": "RollDice",
-             "/save" : "SavePosition",
-             "/ws" : "ReturnToPosition"
+        "/save" : "SavePosition",
+        "/ws" : "ReturnToPosition"
     }
     Robot = {
         "//" : "ExecuteRobotCommand"
@@ -384,8 +384,10 @@ class kCommands:
         "/pageoutaltroom" : "PageOutAltRoom", # PageOut the Alt Secret Room
         "/pageincafe" : "PageInCafe", # PageIn the Mystitech's Cafe
         "/pageoutcafe" : "PageOutCafe", # PageOut the Mystitech's Cafe
-        "/pageinredcafe" : "PageInRedCafe", # PageIn the Mystitech's Cafe Red
-        "/pageoutredcafe" : "PageOutRedCafe", # PageOut the Mystitech's Cafe Red
+        "/pageincafeold" : "PageInCafeOld", # PageIn the Mystitech's Cafe Old
+        "/pageoutcafeold" : "PageOutCafeOld", # PageOut the Mystitech's Cafe Old
+        "/pageincafered" : "PageInCafeRed", # PageIn the Mystitech's Cafe Red
+        "/pageoutcafered" : "PageOutCafeRed", # PageOut the Mystitech's Cafe Red
         "/pageinoffice" : "PageInOffice", # PageIn the Mystitech's Office
         "/pageoutoffice" : "PageOutOffice", # PageOut the Mystitech's Office
         "/pageinredoffice" : "PageInOfficeRed", # PageIn the Mystitech's Office Red
@@ -406,6 +408,16 @@ class kCommands:
         "/pageoutplanet" : "PageOutPlanet", # PageOut the Mystitech's Planet
         "/pageinbasement" : "PageInBasement", # PageIn the Mystitech's Basement
         "/pageoutbasement" : "PageOutBasement", # PageOut the Mystitech's Basement
+        "/pageinclarity" : "PageInClarity", # PageIn the Mystitech's Clarity
+        "/pageoutclarity" : "PageOutClarity", # PageOut the Mystitech's Clarity
+        "/pageinmess" : "PageInMess", # PageIn the Mystitech's Mess
+        "/pageoutmess" : "PageOutMess", # PageOut the Mystitech's Mess
+        "/pageincamp" : "PageInCamp", # PageIn the Mystitech's Camp
+        "/pageoutcamp" : "PageOutCamp", # PageOut the Mystitech's Camp
+        "/pageinbooks" : "PageInBooks", # PageIn the City Library Books
+        "/pageoutbooks" : "PageOutBooks", # PageOut the City Library Books
+        "/pageinbanners" : "PageInBanners", # PageIn the City Library Banners
+        "/pageoutbanners" : "PageOutBanners", # PageOut the City Library Banners
         "/minkatahide" : "MinkataHide", # To hide some objects of Minkata 
         "/minkatarestore" : "MinkataRestore", # To restore some objects of Minkata
         "/tokiva4" : "WarpMeToKiva4", # To move you to Kiva4

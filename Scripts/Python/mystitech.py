@@ -2,7 +2,7 @@
 Not needed anymore as UTF8 is the default in Python 3
  -*- coding: utf-8 -*- 
 """
-# Last edit: 2025-05-08
+# Last edit: 2025-10-18
  
 from Plasma   import *
 from Basic    import *
@@ -360,6 +360,22 @@ def pageoutClarity():
     PtConsoleNet("Avatar.Spawn.Go 2", True)
     PtConsoleNet("Nav.PageOutNode TLAClarityCave_Default", True)
 
+def pageinMess():
+    PtConsoleNet("Nav.PageInNode Mess_Default", True)
+    PtConsoleNet("Avatar.Warp.WarpToXYZ -15.94, 26.23, 0.51", True)
+
+def pageoutMess():
+    PtConsoleNet("Avatar.Spawn.Go 2", True)
+    PtConsoleNet("Nav.PageOutNode Mess_Default", True)
+
+def pageinCamp():
+    PtConsoleNet("Nav.PageInNode Camp_Default", True)
+    PtConsoleNet("Avatar.Warp.WarpToXYZ -45.00, -460.00, 448.00", True)
+
+def pageoutCamp():
+    PtConsoleNet("Avatar.Spawn.Go 2", True)
+    PtConsoleNet("Nav.PageOutNode Camp_Default", True)
+
 def pageinBooks():
     PtConsoleNet("Nav.PageInNode city_LibraryGarrisonVis", True)  # book 1
     PtConsoleNet("Nav.PageInNode city_LibraryTeledahnVis", True)  # book 2
@@ -472,6 +488,10 @@ def pageinMemorial():
 
 def greenscreen():
     PtConsoleNet("Graphics.Renderer.SetClearColor 0 0.8 0", True)
+    PtConsoleNet("Graphics.Renderer.SetYon 50", True)
+
+def bluescreen():
+    PtConsoleNet("Graphics.Renderer.SetClearColor 0 0 0.8", True)
     PtConsoleNet("Graphics.Renderer.SetYon 50", True)
 
 def greensdist(dist):

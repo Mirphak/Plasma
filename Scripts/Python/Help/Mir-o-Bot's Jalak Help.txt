@@ -1,0 +1,10 @@
+** HAVING FUN IN Mir-o-Bot JALAK:
+-- Jalak creations (thanks to Michel) --
+    savestruct [savename] : Saves a structure.
+    loadstruct [savename] : Loads a structure.
+    savecolumns [savename]: Saves only columns.
+    loadcolumns [savename]: Loads only columns.
+    savecubes [savename]  : Saves only widgets.
+    loadcubes [savename]  : Loads only widgets.
+    resetcubes            : Takes off widgets.
+

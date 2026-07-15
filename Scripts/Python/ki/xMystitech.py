@@ -1,10 +1,10 @@
-# -*- coding: utf-8 -*-
 """
 # xMystitech.py : To use the mystitech commands in the chat.
 # From mystitech.py (edit: 2018-08-04 by Cesare)
 # Update 2018-11-18 from edit 2018-11-17 by Cesare
 # Update 2020-09-10 from edit 2020-04-14 or 2020-05-08 by Cesare
 # Update 2023-11-16
+# Update 2025-11-29
 """
 
 from Plasma import *
@@ -203,18 +203,21 @@ def AdultBahro():
 """ Methods to add or remove avatar's clothin item like Relto book, KI, helmet, ... """
 
 def WearClothingItem(outfitName, prefix="", kiNumOrName=None):
-    #name = f"{prefix}{('M', 'F')[PtGetLocalAvatar().avatar.getAvatarClothingGroup()]}{outfitName}"
-    #PtGetLocalAvatar().avatar.wearClothingItem(name)
+    # Avatar Clothing Groups :
+    #   0 = male
+    #   1 = female
+    #   2 = NPC characters (bahro, yeesha, kodama, engberg, suther, victor, watson, zandi)
+    #   For the NPC characters the outfitNames are not standardized
     if kiNumOrName is None:
         #so = PtGetLocalAvatar()
-        name = f"{prefix}{('M', 'F')[PtGetLocalAvatar().avatar.getAvatarClothingGroup()]}{outfitName}"
+        name = f"{prefix}{('M', 'F', 'X')[PtGetLocalAvatar().avatar.getAvatarClothingGroup()]}{outfitName}"
         PtGetLocalAvatar().avatar.wearClothingItem(name)
     else:
         so = GetAvatarSceneObject(kiNumOrName)
         if not isinstance(so, ptSceneobject):
             return
         so.netForce(True) # so the camera operator can see the effect
-        name = f"{prefix}{('M', 'F')[so.avatar.getAvatarClothingGroup()]}{outfitName}"
+        name = f"{prefix}{('M', 'F', 'X')[so.avatar.getAvatarClothingGroup()]}{outfitName}"
         so.avatar.wearClothingItem(name)
 
 def RemoveClothingItem(outfitName, prefix="", kiNumOrName=None):
@@ -222,14 +225,14 @@ def RemoveClothingItem(outfitName, prefix="", kiNumOrName=None):
     #PtGetLocalAvatar().avatar.removeClothingItem(name)
     if kiNumOrName is None:
         #so = PtGetLocalAvatar()
-        name = f"{prefix}{('M', 'F')[PtGetLocalAvatar().avatar.getAvatarClothingGroup()]}{outfitName}"
+        name = f"{prefix}{('M', 'F', 'X')[PtGetLocalAvatar().avatar.getAvatarClothingGroup()]}{outfitName}"
         PtGetLocalAvatar().avatar.removeClothingItem(name)
     else:
         so = GetAvatarSceneObject(kiNumOrName)
         if not isinstance(so, ptSceneobject):
             return
         so.netForce(True) # so the camera operator can see the effect
-        name = f"{prefix}{('M', 'F')[so.avatar.getAvatarClothingGroup()]}{outfitName}"
+        name = f"{prefix}{('M', 'F', 'X')[so.avatar.getAvatarClothingGroup()]}{outfitName}"
         so.avatar.removeClothingItem(name)
 
 # Remove your Relto book
@@ -428,8 +431,17 @@ def PageOutCafe():
     #PtConsoleNet("Nav.PageOutNode MTPCafe_Default", True)
     PtConsoleNet("Nav.PageOutNode TLACafe_Default", True)
 	
-# Page in the Mystitech's Cafe
-def PageInRedCafe():
+# Page in the Mystitech's Cafe Old
+def PageInCafeOld():
+    PtConsoleNet("Nav.PageInNode MTPCafe_Default", True)
+    WarpPlayerToXyz(None, 46.94, -39.01, 49999.35)
+
+# Page out the Mystitech's Cafe Old
+def PageOutCafeOld():
+    PtConsoleNet("Nav.PageOutNode MTPCafe_Default", True)
+	
+# Page in the Mystitech's Cafe Red
+def PageInCafeRed():
     PtConsoleNet("Nav.PageInNode TLACafeRed_Default", True)
     WarpPlayerToXyz(None, 46.94, -39.01, 49999.35)
 
@@ -537,6 +549,60 @@ def PageOutBasement():
     PtConsoleNet("Avatar.Spawn.Go 2", True)
     PtConsoleNet("Nav.PageOutNode TLABasement_Default", True)
 
+def PageInClarity():
+    PtConsoleNet("Nav.PageInNode TLAClarityCave_Default", True)
+    WarpPlayerToXyz(None, 18.09, -214.95, 5003.10)
+
+def PageOutClarity():
+    PtConsoleNet("Avatar.Spawn.Go 2", True)
+    PtConsoleNet("Nav.PageOutNode TLAClarityCave_Default", True)
+
+def PageInMess():
+    PtConsoleNet("Nav.PageInNode Mess_Default", True)
+    WarpPlayerToXyz(None, -4.00, 4.00, 192.00)
+
+def PageOutMess():
+    PtConsoleNet("Avatar.Spawn.Go 2", True)
+    PtConsoleNet("Nav.PageOutNode Mess_Default", True)
+
+def PageInCamp():
+    PtConsoleNet("Nav.PageInNode Camp_Default", True)
+    WarpPlayerToXyz(None, -45.00, -460.00, 448.00)
+
+def PageOutCamp():
+    PtConsoleNet("Avatar.Spawn.Go 2", True)
+    PtConsoleNet("Nav.PageOutNode Camp_Default", True)
+
+def PageInBooks():
+    PtConsoleNet("Nav.PageInNode city_LibraryGarrisonVis", True)  # book 1
+    PtConsoleNet("Nav.PageInNode city_LibraryTeledahnVis", True)  # book 2
+    PtConsoleNet("Nav.PageInNode city_LibraryKadishVis", True)    # book 3
+    PtConsoleNet("Nav.PageInNode city_LibraryAhnonayVis", True)   # book 4
+    PtConsoleNet("Nav.PageInNode city_LibraryErcanaVis", True)    # book 5
+
+def PageOutBooks():
+    PtConsoleNet("Nav.PageOutNode city_LibraryGarrisonVis", True)  # book 1
+    PtConsoleNet("Nav.PageOutNode city_LibraryTeledahnVis", True)  # book 2
+    PtConsoleNet("Nav.PageOutNode city_LibraryKadishVis", True)    # book 3
+    PtConsoleNet("Nav.PageOutNode city_LibraryAhnonayVis", True)   # book 4
+    PtConsoleNet("Nav.PageOutNode city_LibraryErcanaVis", True)    # book 5
+
+def PageInBanners():
+    PtConsoleNet("Nav.PageInNode city_islmLibBanners02Vis", True) # banner 1
+    PtConsoleNet("Nav.PageInNode city_islmLibBanners00Vis", True) # banner 2
+    PtConsoleNet("Nav.PageInNode city_islmLibBanners03Vis", True) # banner 3
+
+def PageOutBanners():
+    PtConsoleNet("Nav.PageOutNode city_islmLibBanners02Vis", True) # banner 1
+    PtConsoleNet("Nav.PageOutNode city_islmLibBanners00Vis", True) # banner 2
+    PtConsoleNet("Nav.PageOutNode city_islmLibBanners03Vis", True) # banner 3
+
+def ShowDrcStage():
+    setsdl("islmDRCStageState", 2)
+
+def HideDrcStage():
+    setsdl("islmDRCStageState", 0)
+
 """ Methods for Mintata """
 
 # Hide Minkata ground and dust
@@ -591,21 +657,21 @@ def Minkatags():
 def TapKi():
     PtEmoteAvatar("KITap")
 
-# To talk while seatting
+# To talk while seatting (does not work for NPC characters)
 def TalkSeat():
-    name = ("Male", "Female")[PtGetLocalAvatar().avatar.getAvatarClothingGroup()] + "Talk"
+    name = ("Male", "Female", "NPC")[PtGetLocalAvatar().avatar.getAvatarClothingGroup()] + "Talk"
     PtGetLocalAvatar().avatar.playSimpleAnimation(name)
                         
 def KneelLink():
-    name = ("Male", "Female")[PtGetLocalAvatar().avatar.getAvatarClothingGroup()] + "FishBookLinkOut"
+    name = ("Male", "Female", "NPC")[PtGetLocalAvatar().avatar.getAvatarClothingGroup()] + "FishBookLinkOut"
     PtGetLocalAvatar().avatar.playSimpleAnimation(name)
 
 def BookOffer():
-    name = ("Male", "Female")[PtGetLocalAvatar().avatar.getAvatarClothingGroup()] + "BookOffer"
+    name = ("Male", "Female", "NPC")[PtGetLocalAvatar().avatar.getAvatarClothingGroup()] + "BookOffer"
     PtGetLocalAvatar().avatar.playSimpleAnimation(name)
 
 def BookOfferIdle():
-    name = ("Male", "Female")[PtGetLocalAvatar().avatar.getAvatarClothingGroup()] + "BookOfferIdle"
+    name = ("Male", "Female", "NPC")[PtGetLocalAvatar().avatar.getAvatarClothingGroup()] + "BookOfferIdle"
     PtGetLocalAvatar().avatar.playSimpleAnimation(name)
 
 # CAMERA SPEED
@@ -754,6 +820,15 @@ def ToKVeelay():
 
 def ToKMemorial():
     PtConsole("Net.LinkToAgeInstance MemorialIsland 6f3aa89d-14b0-46b4-be45-1b389e32db60")
+
+def ToKNaybree():
+    PtConsole("Net.LinkToAgeInstance EderNaybree ca71ea3e-20bf-472b-9cd7-b5520e52f6db")
+
+def ToKEmporium():
+    PtConsole("Net.LinkToAgeInstance ExplorersEmporium 9dc0d58d-ae5f-4444-aa75-5c7019819784")
+
+def ToKSameehn():
+    PtConsole("Net.LinkToAgeInstance Sameehn 20afdb47-af6d-469c-8f9b-f05475580ba7")
 
 # I can't get shroosummon(type) to work, s.WarpToPlayer("Me") is not
 # understood if inside a function. Typing the lines manually should work.

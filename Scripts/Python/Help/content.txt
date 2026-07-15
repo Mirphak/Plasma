@@ -1,0 +1,111 @@
+Shorah all,
+
+In this folder you will find only the python scrips I have added or modified for my personnal use.
+You can add them in your internal client python folder.
+
+* It includes :
+	- xKiBot.py (base script for the robot)
+	- xRobot folder (contains the robot scripts)
+	- modified files in ki folder (to run the robots commands in the chat)
+	- ast.py, csv.py, functools.py and yaml in system folder (I use them in some of my scripts)
+
+* Available commands (PM to Mir-o-Bot <command name> <parameters> or //<command name> <parameters>) : 
+	agoto, anim, bugs, cms, column, coord, countclones, day, dnigoto, door, event, find, float, fog, fogcolor, 
+	fogshape, help, jump, ki, land, lift, light, link, linkbotto, list, loadcolumns, loadcubes, loadstruct, 
+	night, night2, nofog, nolake, nopanic, nosky, onbot, onlake, resetcubes, restoreme, rgoto, ride, ring, rot, 
+	rsph, save, savecolumns, savecubes, saveme, savestruct, sdl, sendme, skin, sky, skycolor, soccer, sp, 
+	startdance, stopdance, style, to, turn, warp, wd, ws
+
+* More details in :
+	- Mir-o-Bot's Help.txt
+	- Mir-o-Bot's Moving Help.txt
+	- Mir-o-Bot's Fun Help.txt
+	- Mir-o-Bot's Jalak Help.txt
+
+Notes :
+* Some interesting commands for the Mystitech team :
+	- //wd : warps you to the default spawn point
+	- //event <number> : miscellaneous commands created for special events
+		event 14 + turn 180 + event 16 : (Jalak Light for Mystitech) good in Kahlo Pub
+		event 15 : (Jalak Light for Mystitech) good in Bahro Cave
+	- //find <player name or object name>
+	- //ki <on|off>
+	- //startdance <dance name> and stopdance : to start and stop multi players choregraphy where <dance name> is a name of a file stored in %Your H-Uru client folder%\Dance
+
+* Thoses commands are similar to /saveclothing and /loadclothing but a bit different.
+	- //saveme <name> : Saves your clothing in a text file in folder %Your H-Uru client folder%\Clothing
+	- //restore <name> : Loads clothing from a text file in folder %Your H-Uru client folder%\Clothing
+
+* New chat commands (/<command name> <parameters>):
+	/save <number> : Saves your position #number
+	/ws <number> : Returns to your position #number
+
+* Mystitech commands available in chat:
+	- /maleme : To turn your avatar into male
+	- /femaleme : To turn your avatar into female
+	- /bahrome : To turn your avatar into Bahro
+	- /yeeshame : To turn your avatar into Yeesha (glow version)
+	- /kodamame : To turn your avatar into Kodama
+	- /change : To turn your avatar into male, female or NPC # param : Male, Female or NPC name (in most of the cases the first letter is sufficient)
+	- /removereltobook : To remove your Relto Book
+	- /wearreltobook : To wear your Relto Book 
+	- /removeki : To remove your KI
+	- /wearki : To wear your KI
+	- /removeotherrelto : "RemoveOtherRelto", # Remove other player Relto book knowing his name or KI number # param : ki number or player name
+	- /wearotherrelto : "WearOtherRelto", # Wear other player Relto book knowing his name or KI number # param : ki number or player name
+	- /removeotherki : "RemoveOtherKI", # Remove other player KI knowing his name or KI number # param : ki number or player name
+	- /wearotherki : "WearOtherKI", # Wear other player KI knowing his name or KI number # param : ki number or player name
+	- /dontpanic : To automaticaly respawn 
+	- /linkhere : To link a player in your age knowing his name or KI number # param : ki number or player name
+	- /linkmethere : To link you in the age of a player knowing his name or KI number # param : ki number or player name
+	- /warphere : To move a player where you are knowing his name or KI number # param : ki number or player name
+	- /warpmethere : To move you where a player is knowing his name or KI number # param : ki number or player name
+	- /warpmeto : To move you to a specific location (orientation unchanged) # params : x, y, z coordinates
+	- /pageingome : PageIn the GoMePub 
+	- /pageoutgome : PageOut the GoMePub 
+	- /pageinroom : PageIn the Secret Room
+	- /pageoutroom : PageOut the Secret Room
+	- /minkatahide : To hide Minkata ground and dust
+	- /minkatarestore : To restore Minkata ground and dust
+	- /tokiva4 : To move you to Kiva4
+	- /tokivaball : To move you to Kiva soccer ball default position
+	- /greenscreen : To add a green Screen 
+	- /greensdist : To change the distance of the green screen 
+	- /minkatags : Change the "sky" color and distance
+	- /talkseat : To talk while seatting
+	- /showlocation : To show the locations of the age players 
+	- /slowcamera : To have a slow camera movement 
+	- /walkcamera : To adjust the camera speed to that of walking
+	- /hidecursor : To hide your cursor 
+	- /linkgroup : To link a group of players knowing their names or KI numbers (you can mix) # param : list of KI numbers or player names ([kinum1, ..., kinumN])
+
+* Other special chat commands (!<command name> <parameters>):
+	- !bot : (un)robotify your avatar
+	- !vis <0|1>: toggles your avatar visibility and clickability  (!vis 0 = hide, !vis 1 = show)
+	- !to <age name> : link myself to a known age (the list of ages is in Python\xRobot\age.py). (e.g. !to mth, mta, nmm, nmmc)
+	- !w <name> : warp to a scene object position (can be an avatar or an object)
+	- !toggle : show or hide and/or (en/dis)able physics of an object list (optionnaly in age)
+	- !ki <name> : Find player id in the vault by his name
+	- !players : Show age players list (excepted myself)
+	- !count : Show how many players are in my age (excepted myself)
+	- !coord : Return the position of a player in current age
+	- !linkall <age name> : Link all the players in your age to an other one listed in Python\xRobot\age.py
+	- !warpall / !warpall <object name> : Warp all the players in your age to you or an avatar or an object
+
+	- !link <age name> : Links you to the age in parameter and registers your location. Can be one of the following ages :
+		** Ages of Mystitech I have collected during filming sessions ** (They are stored in %Your H-Uru client folder%\Python\xRobot\ages.py)
+		- MTH 			= MystiTech's Neighborhood	(GUID = e871c6d5-8e2d-4279-964c-71ebd8a954d5)	Default link in point.
+		- MTA 			= MystiTech's Ae'gura		(GUID = 48106ed9-c82a-43ae-8b3d-d5b8e741516d) 	Link in point : Palace Balcony.
+		- MTGZ 			= MystiTech's GreatZero		(GUID = 2557fccd-effa-4153-aff6-e26d3901ac52) 	Link in point : Big Room.
+		- NMM 			= NikiMay's Minkata			(GUID = 174a1bae-135e-4235-a194-630e8e06424d)	Default link in point.
+		- NMMC 			= NikiMay's LiveBahroCaves	(GUID = d315c235-9650-4fc3-8581-38db7387277e)	Default link in point.
+		- AlexJoErcana 	= AlexJo's Er'cana			(GUID = f3073c55-d14b-426d-adba-03793190fdb0)	Default link in point.
+		- NME 			= NikiMay's Er'cana			(GUID = a57340b0-b0d6-4d3e-a2dd-51249335fcd3) 	Link in point : Pellet Room.
+		- MTKErcana 	= ?'s Ercana				(GUID = d9647a7d-aa48-4cbd-aa79-ef98cd9f04a7)	Default link in point.
+		- GabeJoErcana 	= GabeJo's Er'cana			(GUID = 099ec522-50b0-4dd2-9cda-ec58d8ab8a60)	Default link in point.
+		- NMErcana 		= ?'s Ercana				(GUID = af5ed9ac-2607-47be-8105-88382cbce0f5)	Default link in point.
+		- MTSPY 		= ?'s spyroom				(GUID = 92210c72-555f-4ef3-a9a7-366109c712d5)	Default link in point.
+		- MTTsogal 		= ?'s EderTsogal			(GUID = 36a4a1a3-addc-4683-b1e0-3f51f3807ec9)	Default link in point.
+		- mtkirel 		= ?'s Kirel	(#107)			(GUID = 18a95119-b466-472e-8d31-39488145f9b1)	Default link in point.
+
+* 

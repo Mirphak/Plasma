@@ -1,0 +1,24 @@
+Shorah!
+I'm an automated avatar created by Mirphak.
+I'm not a magic bot, the commands you can PM to me are different.
+Here the list of available commands (last update 2017-08-13):
+------------------------------------------------------------
+
+help : sends you this text note.
+help [command name]: PM you a specific help on a command.
+
+** LINKING THROUGH AGES:
+link or meet : links your avatar to Mir-o-Bot's current Age.
+
+to {city/library/ferry/dakotah/tokotah/concert/palace} : links YOU to different points of the public city
+or some public ages {gog/gome/kirel/kveer/phil}
+or a Mir-o-Bot age {aegura/ahnonay/cathedral/cleft/dereno/descent/ercana/gahreesen/gz/gira/hood/jalak/kadish/kemo/minkata/myst/negilahn/office/payiferen/pelletcave/relto/silo/spyroom/teledahn/tetsonot}.
+linkbotto [age name]: links Mir-o-Bot to the specified Age.
+   Available Mir-o-Bots ages:
+   aegura, ahnonay, cathedral, cleft, dereno, descent, ercana, gahreesen, gira, gz, hood, jalak, kadish, kemo, minkata, mobkveer, myst, negilahn, office, payiferen, pelletcave, relto, silo, spyroom, teledahn, tetsonot
+
+   Some more arrival points in Mir-o-Bots ages that works with the to and linkbotto commands:
+   Cleft : cleft1, cleft2.
+   Er'cana : oven.
+   Gahrissen : gear, pinnacle, training, team, prison, veranda, gctrl, gnexus.
+   
