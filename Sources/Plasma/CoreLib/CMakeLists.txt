@@ -83,6 +83,7 @@ plasma_library(CoreLib
     PRECOMPILED_HEADERS _CoreLibPch.h
 )
 plasma_target_simd_sources(CoreLib SSE3 hsMatrix44_SSE3.cpp)
+plasma_target_simd_sources(CoreLib NEON hsMatrix44_NEON.cpp)
 target_link_libraries(
     CoreLib
     PUBLIC
@@ -91,6 +92,7 @@ target_link_libraries(
         $<$<AND:$<CONFIG:Debug>,$<BOOL:${USE_VLD}>>:VLD::VLD>
         "$<$<PLATFORM_ID:Darwin>:-framework Accelerate>"
         "$<$<PLATFORM_ID:Darwin>:-framework CoreFoundation>"
+        "$<$<PLATFORM_ID:Darwin>:-framework ApplicationServices>"
 )
 target_include_directories(
     CoreLib

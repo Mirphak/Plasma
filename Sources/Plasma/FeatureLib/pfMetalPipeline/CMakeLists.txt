@@ -14,6 +14,7 @@ FetchContent_Declare(
 FetchContent_MakeAvailable(metalcpp)
 
 set(pfMetalPipeline_SOURCES
+    plMetalArgumentBuffer.cpp
     plMetalDevice.cpp
     plMetalDeviceRefs.cpp
     plMetalEnumerate.mm
@@ -30,6 +31,7 @@ set(pfMetalPipeline_SOURCES
 )
 
 set(pfMetalPipeline_HEADERS
+    plMetalArgumentBuffer.h
     plMetalDevice.h
     plMetalDeviceRef.h
     plMetalLightRef.h
@@ -121,7 +123,7 @@ if(NOT DEFINED CMAKE_XCODE_VERSION_MAJOR OR
     CMAKE_XCODE_VERSION_MAJOR VERSION_GREATER_EQUAL 13)
 
     add_metal_shader_library(pfMetalPipelineShadersMSL30
-        STANDARD macos-metal3.0
+        STANDARD metal3.0
         ${pfMetalPipeline_SHADERS}
     )
     target_include_directories(pfMetalPipelineShadersMSL30
@@ -134,5 +136,10 @@ if(NOT DEFINED CMAKE_XCODE_VERSION_MAJOR OR
     target_compile_definitions(pfMetalPipeline
         PRIVATE
         METAL_3_SDK
+    )
+
+    add_dependencies(
+        pfMetalPipeline
+        pfMetalPipelineShadersMSL30
     )
 endif()

@@ -1,3 +1,19 @@
+macro(plasma_try_compile)
+    if(NOT DEFINED "${ARGV0}")
+        if(NOT CMAKE_REQUIRED_QUIET)
+            message(CHECK_START "Checking for ${ARGV0}")
+        endif()
+        try_compile(${ARGV})
+        if(NOT CMAKE_REQUIRED_QUIET)
+            if("${${ARGV0}}")
+                message(CHECK_PASS "Yes")
+            else()
+                message(CHECK_FAIL "No")
+            endif()
+        endif()
+    endif()
+endmacro()
+
 # Use LTCG if available.
 if(NOT DEFINED CMAKE_INTERPROCEDURAL_OPTIMIZATION)
     include(CheckIPOSupported)
@@ -24,19 +40,25 @@ if(CMAKE_SYSTEM_NAME MATCHES "Darwin" AND CMAKE_OSX_DEPLOYMENT_TARGET VERSION_LE
 endif()
 
 # Check for BSD style sysctl.
-try_compile(HAVE_SYSCTL ${PROJECT_BINARY_DIR}
-            ${PROJECT_SOURCE_DIR}/cmake/check_sysctl.cpp)
+plasma_try_compile(
+    HAVE_SYSCTL ${PROJECT_BINARY_DIR}
+    ${PROJECT_SOURCE_DIR}/cmake/check_sysctl.cpp
+)
 
 # Check for Apple sysdir header.
 CHECK_INCLUDE_FILE("sysdir.h" HAVE_SYSDIR)
 
 # Check for `__builtin_available()` Apple extension
-try_compile(HAVE_BUILTIN_AVAILABLE ${PROJECT_BINARY_DIR}
-            ${PROJECT_SOURCE_DIR}/cmake/check_builtin_available.cpp)
+plasma_try_compile(
+    HAVE_BUILTIN_AVAILABLE ${PROJECT_BINARY_DIR}
+    ${PROJECT_SOURCE_DIR}/cmake/check_builtin_available.cpp
+)
 
 # Check for CPUID headers
-try_compile(HAVE_CPUID ${PROJECT_BINARY_DIR}
-            ${PROJECT_SOURCE_DIR}/cmake/check_cpuid.cpp)
+plasma_try_compile(
+    HAVE_CPUID ${PROJECT_BINARY_DIR}
+    ${PROJECT_SOURCE_DIR}/cmake/check_cpuid.cpp
+)
 
 # Check for SIMD headers
 CHECK_INCLUDE_FILE("immintrin.h" HAVE_AVX2)
@@ -48,6 +70,7 @@ CHECK_INCLUDE_FILE("tmmintrin.h" HAVE_SSE4)
 CHECK_INCLUDE_FILE("pmmintrin.h" HAVE_SSE3)
 CHECK_INCLUDE_FILE("emmintrin.h" HAVE_SSE2)
 CHECK_INCLUDE_FILE("xmmintrin.h" HAVE_SSE1)
+CHECK_INCLUDE_FILE("arm_neon.h" HAVE_NEON)
 
 # Check for Windows Shell Scaling DPI support
 CHECK_INCLUDE_FILE("ShellScalingApi.h" HAVE_SHELLSCALINGAPI)
@@ -56,8 +79,8 @@ CHECK_INCLUDE_FILE("ShellScalingApi.h" HAVE_SHELLSCALINGAPI)
 # We can't do that project-wide or we'll just crash on launch with an illegal instruction on some
 # systems. So, we have another helper method...
 function(plasma_target_simd_sources TARGET)
-    set(_INSTRUCTION_SETS "SSE1;SSE2;SSE3;SSE4;SSE41;SSSE3;SSE42;AVX;AVX2")
-    set(_GCC_ARGS "-msse;-msse2;-msse3;-msse4;-msse4.1;-mssse3;-msse4.2;-mavx;-mavx2")
+    set(_INSTRUCTION_SETS "SSE1;SSE2;SSE3;SSE4;SSE41;SSSE3;SSE42;AVX;AVX2;NEON")
+    set(_GCC_ARGS "-msse;-msse2;-msse3;-msse4;-msse4.1;-mssse3;-msse4.2;-mavx;-mavx2;;")
     cmake_parse_arguments(PARSE_ARGV 1 _passf "" "SOURCE_GROUP" "${_INSTRUCTION_SETS}")
 
     # Hack: if we ever bump to CMake 3.17, use ZIP_LISTS.

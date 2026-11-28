@@ -263,6 +263,8 @@ class kChron:
     BuddiesOnRequestType = 2
     CGZPlaying = "CGZPlaying"
     Party = "PartyAge"
+    ShowTimestamps = "KIShowTimestamps"
+    ShowTimestampsType = 2
 
 ## Color definitions.
 class kColors:
@@ -349,6 +351,7 @@ class kCommands:
         "/loadclothing": "LoadClothing",
         "/threaten": "CoopExample",
         "/roll": "RollDice",
+        "/timestamps": "ToggleChatTimestamps"
         "/save" : "SavePosition",
         "/ws" : "ReturnToPosition"
     }

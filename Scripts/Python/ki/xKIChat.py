@@ -44,7 +44,8 @@ import re
 import time
 import random
 import inspect
-#import traceback
+from dataclasses import dataclass
+from typing import Literal
 
 # Plasma Engine.
 from Plasma import *
@@ -91,6 +92,7 @@ class xKIChat(object):
         self.privateChatChannel = 0
         self.toReplyToLastPrivatePlayerID = None
         self.chatTextColor = None
+        self.timestamps = ChatTimestampSettings()
 
         # Fading & blinking globals.
         self.currentFadeTick = 0
@@ -634,13 +636,25 @@ class xKIChat(object):
             bodyColor = self.chatTextColor
             mentionColor = self.chatTextColor
 
+        timestamp = ""
+        if self.timestamps.enabled:
+            if self.timestamps.zone == "local":
+                timeStruct = time.localtime(PtGetServerTime())
+            elif self.timestamps.zone == "utc":
+                timeStruct = time.gmtime(PtGetServerTime())
+            elif self.timestamps.zone == "ki":
+                timeStruct = time.gmtime(PtGetDniTime())
+            else:
+                raise ValueError(self.timestamps.zone)
+            timestamp = f"[{time.strftime(self.timestamps.format, timeStruct)}] "
+
         for chatArea in (self.miniChatArea, self.microChatArea):
             with PtBeginGUIUpdate(chatArea):
                 savedPosition = chatArea.getScrollPosition()
                 wasAtEnd = chatArea.isAtEnd()
                 chatArea.moveCursor(PtGUIMultiLineDirection.kBufferEnd)
                 chatArea.insertColor(headerColor)
-                chatArea.insertString(f"\n{contextPrefix if self.chatTextColor else ''}{chatHeaderFormatted}")
+                chatArea.insertString(f"\n{timestamp}{contextPrefix if self.chatTextColor else ''}{chatHeaderFormatted}")
                 chatArea.insertColor(bodyColor)
 
                 lastInsert = 0
@@ -910,6 +924,24 @@ class ChatFlags:
         return string
 
 
+## Helper for the chat timestamp format
+@dataclass
+class ChatTimestampSettings:
+    enabled: bool = False
+    zone: Literal["ki", "local", "utc"] = "ki"
+    format: str = "%H:%M"
+
+    @classmethod
+    def from_string(cls, value: str):
+        if not value:
+            return cls()
+        return cls(True, *value.split(';', 1))
+
+    def __str__(self) -> str:
+        if not self.enabled:
+            return ""
+        return f"{self.zone};{self.format}"
+
 ## Processes KI Chat commands.
 class CommandsProcessor:
 
@@ -1031,7 +1063,6 @@ class CommandsProcessor:
                 xKiBot.SetCommand(self, command)
             except Exception as ex:
                 PtDebugPrint("xKIChat.commandsProcessor(): Robot command function did not run.", command, level=kErrorLevel)
-                #traceback.print_exc()
             return None
 
         # Is it an emote, a "/me" or invalid command?
@@ -1407,6 +1438,22 @@ class CommandsProcessor:
                 # argument was not 3 or 6 characters long, so it cannot be a valid hexadecimal color
                 self.chatMgr.AddChatLine(None, PtGetLocalizedString("KI.Errors.MalformedChatSetTextColorCmd"), kChat.SystemMessage)
                 return
+
+    def ToggleChatTimestamps(self, zone="", format="%H:%M"):
+        # Docs on invalid params
+        if zone and zone not in {"ki", "utc", "local"}:
+            self.chatMgr.AddChatLine(None, "Usage: /timestamps <ki|utc|local> <format>. The first parameter defaults to 'ki' and the second to '%H:%M'. Use without parameters to toggle timestamps off again.", kChat.SystemMessage)
+            return
+
+        # Toggle off if currently on and no params given, helper class will handle the chronicle conversion
+        self.chatMgr.timestamps.enabled = False if self.chatMgr.timestamps.enabled and not zone else True
+        self.chatMgr.timestamps.zone = zone or "ki"
+        self.chatMgr.timestamps.format = format
+
+        # Helper class at ChatTimestampSettings will handle the chronicle conversion
+        PtDebugPrint(f"xKIChat.ToggleChatTimestamps(): Setting KI Timestamps chronicle to: \"{self.chatMgr.timestamps}\".", level=kWarningLevel)
+        ptVault().addChronicleEntry(kChron.ShowTimestamps, kChron.ShowTimestampsType, str(self.chatMgr.timestamps))
+        self.chatMgr.AddChatLine(None, f"Chat timestamps {'enabled' if self.chatMgr.timestamps.enabled else 'disabled'}", 0)
 
     #~~~~~~~~~~~~~~~~#
     # Jalak Commands #

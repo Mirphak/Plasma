@@ -122,11 +122,16 @@ elseif(APPLE)
         Mac-Cocoa/PLSServerStatus.h
     )
     list(APPEND plClient_RESOURCES
+        $<$<VERSION_GREATER_EQUAL:${XCODE_VERSION},26.0>:Mac-Cocoa/AppIcon.icon>
         Mac-Cocoa/banner.png
         Mac-Cocoa/banner@2x.png
         Mac-Cocoa/MainMenu.xib
         Mac-Cocoa/PLSLoginWindowController.xib
         Mac-Cocoa/PLSPatcherWindowController.xib
+    )
+    set_source_files_properties("Mac-Cocoa/AppIcon.icon" PROPERTIES
+        XCODE_EXPLICIT_FILE_TYPE "folder.iconcomposer.icon"
+        MACOSX_PACKAGE_LOCATION Resources
     )
 else()
     list(APPEND plClient_SOURCES
@@ -158,6 +163,8 @@ if(APPLE)
         MACOSX_BUNDLE_BUNDLE_VERSION "0.1"
         MACOSX_BUNDLE_SHORT_VERSION_STRING "0.1"
         RESOURCE "${plClient_XCODE_RESOURCES}"
+        XCODE_ATTRIBUTE_ASSETCATALOG_OTHER_FLAGS "$<$<VERSION_GREATER_EQUAL:${XCODE_VERSION},26>:--enable-icon-stack-fallback-generation=disabled>"
+        XCODE_ATTRIBUTE_GENERATE_INFOPLIST_FILE "YES"
         XCODE_ATTRIBUTE_ASSETCATALOG_COMPILER_APPICON_NAME AppIcon
         XCODE_ATTRIBUTE_GCC_GENERATE_DEBUGGING_SYMBOLS[variant=Debug] "YES"
         XCODE_ATTRIBUTE_GCC_GENERATE_DEBUGGING_SYMBOLS[variant=RelWithDebInfo] "YES"
@@ -186,8 +193,14 @@ if(PLASMA_PIPELINE_METAL)
     target_embed_metal_shader_libraries(plClient
         pfMetalPipelineShadersMSL21
         pfMetalPipelineShadersMSL23
-        pfMetalPipelineShadersMSL30
     )
+
+    if(NOT DEFINED CMAKE_XCODE_VERSION_MAJOR OR
+        CMAKE_XCODE_VERSION_MAJOR VERSION_GREATER_EQUAL 13)
+        target_embed_metal_shader_libraries(plClient
+            pfMetalPipelineShadersMSL30
+        )
+    endif()
 endif()
 
 if(PLASMA_BUILD_RESOURCE_DAT)
@@ -275,7 +288,7 @@ if(APPLE AND NOT CMAKE_CROSSCOMPILING)
         [[
             include("BundleUtilities")
             fixup_bundle("${CMAKE_INSTALL_PREFIX}/client/$<TARGET_FILE_NAME:plClient>.app" "" "${searchDirs}" IGNORE_ITEM Python)
-            execute_process(COMMAND "codesign" "--remove-signature" "--deep" "-f" "${CMAKE_INSTALL_PREFIX}/client/$<TARGET_FILE_NAME:plClient>.app")
+            execute_process(COMMAND codesign --sign - --deep --force "${CMAKE_INSTALL_PREFIX}/client/$<TARGET_FILE_NAME:plClient>.app")
         ]]
         DESTINATION client
     )

@@ -244,7 +244,7 @@ void plClient::IResizeNativeDisplayDevice(int width, int height, bool windowed)
         CGFloat scale = gameWindow.backingScaleFactor;
         NSSize size = NSMakeSize(width/scale, height/scale);
         [gameWindow setContentSize:size];
-        gameWindow.aspectRatio = size;
+        gameWindow.contentAspectRatio = size;
         [gameWindow center];
     }
     
@@ -327,8 +327,11 @@ static void* const DeviceDidChangeContext = (void*)&DeviceDidChangeContext;
     _displayHelper = new plMacDisplayHelper();
     plDisplayHelper::SetInstance(_displayHelper);
 
+    CGDirectDisplayID displayID = [window.screen.deviceDescription[@"NSScreenNumber"] unsignedIntValue];
+    hsDisplayHndl displayHndl = HSDisplayFromCGDirectDisplayID(displayID);
+
     gClient.SetClientWindow((__bridge void*)view.layer);
-    gClient.SetClientDisplay([window.screen.deviceDescription[@"NSScreenNumber"] unsignedIntValue]);
+    gClient.SetClientDisplay(displayHndl);
 
     self = [super initWithWindow:window];
     self.window.acceptsMouseMovedEvents = YES;
@@ -429,19 +432,13 @@ dispatch_queue_t loadingQueue = dispatch_queue_create("", DISPATCH_QUEUE_SERIAL)
     }
 
     plFileName serverIni = "server.ini";
-    if (cmdParser.IsSpecified(kArgServerIni)) serverIni = cmdParser.GetString(kArgServerIni);
+    if (cmdParser.IsSpecified(kArgServerIni))
+        serverIni = cmdParser.GetString(kArgServerIni);
 
-    FILE* serverIniFile = plFileSystem::Open(serverIni, "rb");
-    if (serverIniFile) {
-        fclose(serverIniFile);
-        try {
-            pfServerIni::Load(serverIni);
-        } catch (const pfServerIniParseException& exc) {
-            hsMessageBox(ST::format("Error in server.ini file. Please check your URU installation.\n{}", exc.what()), ST_LITERAL("Error"), hsMessageBoxNormal);
-            [NSApplication.sharedApplication terminate:nil];
-        }
-    } else {
-        hsMessageBox(ST_LITERAL("No server.ini file found.  Please check your URU installation."), ST_LITERAL("Error"), hsMessageBoxNormal);
+    try {
+        gClient.LoadServerIni(serverIni);
+    } catch (const pfServerIniParseException& exc) {
+        hsMessageBox(ST::format("Error in {} file. Please check your URU installation.\n{}", serverIni.GetFileName(), exc.what()), ST_LITERAL("Error"), hsMessageBoxNormal);
         [NSApplication.sharedApplication terminate:nil];
     }
 
