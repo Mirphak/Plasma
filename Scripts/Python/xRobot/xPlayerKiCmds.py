@@ -2689,31 +2689,31 @@ def SpecialEventCommand(self, cFlags, args = []):
             # -- 170 -- 
             print("==> event 170 : Yeesha Glow Light (attached above you)")
             soPlayer = PtGetAvatarKeyFromClientID(player.getPlayerID()).getSceneObject()
-            YeeshaGlowLight(av=soPlayer, bLoadShowOn=bOn, bAttachOn=bOn, dx=0, dy=0, dz=9, rx=0, ry=0, rz=0, cr=1, cg=1, cb=1, ca=1)
+            YeeshaGlowLight(av=soPlayer, bLoadShowOn=bOn, bAttachOn=bOn, dx=0, dy=0, dz=6, rx=0, ry=0, rz=0, cr=1, cg=1, cb=1, ca=1)
             SendChatMessage(self, myself, [player], "Yeesha Glow Light (attached above you) is {0}".format(onOff), cFlags.flags)
         elif eventNumber == 171:
             # -- 171 -- 
             print("==> event 171 : Yeesha Glow Light (attached to your right)")
             soPlayer = PtGetAvatarKeyFromClientID(player.getPlayerID()).getSceneObject()
-            YeeshaGlowLight(av=soPlayer, bLoadShowOn=bOn, bAttachOn=bOn, dx=-5, dy=0, dz=9, rx=0, ry=0, rz=0, cr=1, cg=1, cb=1, ca=1)
+            YeeshaGlowLight(av=soPlayer, bLoadShowOn=bOn, bAttachOn=bOn, dx=-4, dy=0, dz=6, rx=0, ry=0, rz=0, cr=1, cg=1, cb=1, ca=1)
             SendChatMessage(self, myself, [player], "Yeesha Glow Light (attached to your right) is {0}".format(onOff), cFlags.flags)
         elif eventNumber == 172:
             # -- 172 -- 
             print("==> event 172 : Yeesha Glow Light (attached to your left)")
             soPlayer = PtGetAvatarKeyFromClientID(player.getPlayerID()).getSceneObject()
-            YeeshaGlowLight(av=soPlayer, bLoadShowOn=bOn, bAttachOn=bOn, dx=5, dy=0, dz=9, rx=0, ry=0, rz=0, cr=1, cg=1, cb=1, ca=1)
+            YeeshaGlowLight(av=soPlayer, bLoadShowOn=bOn, bAttachOn=bOn, dx=4, dy=0, dz=6, rx=0, ry=0, rz=0, cr=1, cg=1, cb=1, ca=1)
             SendChatMessage(self, myself, [player], "Yeesha Glow Light(attached to your left) is {0}".format(onOff), cFlags.flags)
         elif eventNumber == 173:
             # -- 173 -- 
             print("==> event 173 : Yeesha Glow Light (attached in front of you)")
             soPlayer = PtGetAvatarKeyFromClientID(player.getPlayerID()).getSceneObject()
-            YeeshaGlowLight(av=soPlayer, bLoadShowOn=bOn, bAttachOn=bOn, dx=0, dy=-5, dz=9, rx=0, ry=0, rz=0, cr=1, cg=1, cb=1, ca=1)
+            YeeshaGlowLight(av=soPlayer, bLoadShowOn=bOn, bAttachOn=bOn, dx=0, dy=-4, dz=6, rx=0, ry=0, rz=0, cr=1, cg=1, cb=1, ca=1)
             SendChatMessage(self, myself, [player], "Yeesha Glow Light (attached in front of you) is {0}".format(onOff), cFlags.flags)
         elif eventNumber == 174:
             # -- 174 -- 
             print("==> event 174 : Yeesha Glow Light (attached behind you)")
             soPlayer = PtGetAvatarKeyFromClientID(player.getPlayerID()).getSceneObject()
-            YeeshaGlowLight(av=soPlayer, bLoadShowOn=bOn, bAttachOn=bOn, dx=0, dy=5, dz=9, rx=0, ry=0, rz=0, cr=1, cg=1, cb=1, ca=1)
+            YeeshaGlowLight(av=soPlayer, bLoadShowOn=bOn, bAttachOn=bOn, dx=0, dy=4, dz=6, rx=0, ry=0, rz=0, cr=1, cg=1, cb=1, ca=1)
             SendChatMessage(self, myself, [player], "Yeesha Glow Light (attached behind you) is {0}".format(onOff), cFlags.flags)
         elif eventNumber == 18:
             # -- 18 -- 

@@ -5,6 +5,7 @@ List of markers games
 8154082:  Happy Halloween - Start at City Plaza Map 10/26/18
 6959158:  Happy Hallowween - Start at Plaza Map 10/19/17
 7172208:  MYST URU Easter Egg to Team Photo and Zandi's RV 12/23/17
+15111987:  Minkata's Golden Flag Quest 10/25/26
 7052437:  Mrs. Santa Claus' Thanksgiving Dinner - Alley 11/17/17
 6330790:  Relto Flower 12/20/16
 6960701:  TRICK or TREAT  Begins in Takotah Alley 10/20/17
@@ -181,6 +182,7 @@ List of markers games
 7894794: It's a beautiful day in the neighborhood 07/18/18
 10506680: IwonK's Chiso Game 03/05/21
 253532: Jack O' Lantern 09/28/14
+15008543: Jalargura - Summer Festival 2026 08/22/26
 6456118: Journey (start at Relto) 01/04/17
 2692288: Journey in Gira 02/21/15
 170958: Joyeux anniversaire 09/27/14
@@ -270,6 +272,7 @@ List of markers games
 6641941: Minkata - The Original Route 06/30/17
 7560088: Minkata Bones 04/18/18
 1106151: Minkata Cheats - Kivas 1-5 & Goodies 10/27/14
+384645: Minkata Complete Walkthrough 09/30/14
 7071085: Minkata Hidey Holes 11/22/17
 146301: Minkata Kiva 1 09/27/14
 4909579: Minkata Kiva 1 Quest 11/04/15
@@ -346,6 +349,7 @@ List of markers games
 11421252: RicKy's TIAM Marker Game (no invisible walls) 12/29/21
 775818: Rings of Glory 10/12/14
 3743087: S'tinkweed's Cleft Game 06/17/15
+14999144: Sameehn - Summer Festival 2026 08/16/26
 11757957: Sanctuary Clinic 04/14/22
 1920074: Scrambled Must play in Cavern Events hood  12/26/14
 2692277: Seaside Teledahn 02/21/15
@@ -381,6 +385,7 @@ List of markers games
 7229736: Thank Anniversary 01/10/18
 6360505: Thank You Michel 10/31/16
 7544900: That Rock! 04/14/18
+15119123: The 14 Bahro Stones 10/29/26
 2692292: The Accesses (Gira) 02/21/15
 7212090: The Age of Winters - A Haiku (Start in Relto) 01/04/18
 2692361: The Amazing Maze (Neighborhood) 02/21/15

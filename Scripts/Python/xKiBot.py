@@ -439,17 +439,21 @@ def IsAllowed():
 def IsAllowed():
     #
     infoNode = ptAgeVault().getAgeInfo()
+    if not infoNode:
+        print("IsAllowed : [ERROR] Age Info not found!")
+        print("I don't know where I am => I don't stay here as a bot!")
+        return False
     #infoNode.getAgeFilename()
     #infoNode.getAgeInstanceGuid()
     #infoNode.getAgeInstanceName()
     #infoNode.getAgeSequenceNumber()
     #infoNode.getAgeUserDefinedName()
-    msg = "{0} {1} ({2})".format(infoNode.getAgeUserDefinedName(), infoNode.getAgeFilename(), infoNode.getAgeSequenceNumber())
+    msg = f"{infoNode.getAgeUserDefinedName()} {infoNode.getAgeFilename()} ({infoNode.getAgeSequenceNumber()})"
     if infoNode.isPublic():
-        print("IsAllowed : {0} is public => I can't stay here as a bot!".format(msg))
+        print(f"IsAllowed : {msg} is public => I can't stay here as a bot!")
         return False
     else:
-        print("IsAllowed : {0} is private => OK.".format(msg))
+        print(f"IsAllowed : {msg} is private => OK.")
         return True
 
 #
